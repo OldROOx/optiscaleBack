@@ -126,3 +126,25 @@ class EvolucionOut(BaseModel):
     consulta_actual: ConsultaOut
     od: CambioOjo
     oi: CambioOjo
+
+class ProductoBase(BaseModel):
+    nombre: str
+    categoria: Optional[str] = "General"
+    precio: float
+    stock: int
+
+class ProductoRead(ProductoBase):
+    id: int
+    class Config:
+        from_attributes = True
+
+class MovimientoCajaBase(BaseModel):
+    concepto: str
+    monto: float
+    tipo: str
+
+class MovimientoCajaRead(MovimientoCajaBase):
+    id: int
+    fecha: datetime
+    class Config:
+        from_attributes = True

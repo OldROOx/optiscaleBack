@@ -1,8 +1,9 @@
-from sqlalchemy import Column, Integer, String, Boolean, Date, Text, DECIMAL, Enum, TIMESTAMP, ForeignKey
+from sqlalchemy import Boolean, Date, Text, DECIMAL, Enum, TIMESTAMP, ForeignKey
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.database import Base
-
+from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
+from datetime import datetime
 
 class Usuario(Base):
     __tablename__ = "usuarios"
@@ -70,3 +71,27 @@ class Consulta(Base):
 
     paciente = relationship("Paciente", back_populates="consultas")
     usuario = relationship("Usuario", back_populates="consultas")
+
+
+class Producto(Base):
+    __tablename__ = "productos"
+    id = Column(Integer, primary_key=True, index=True)
+    nombre = Column(String(100), nullable=False)
+    categoria = Column(String(50))
+    precio = Column(DECIMAL(10, 2), default=0.00)
+    stock = Column(Integer, default=0)
+    usuario_id = Column(Integer, ForeignKey("usuarios.id"))
+
+    usuario = relationship("Usuario")
+
+
+class MovimientoCaja(Base):
+    __tablename__ = "caja"
+    id = Column(Integer, primary_key=True, index=True)
+    concepto = Column(String(200), nullable=False)
+    monto = Column(DECIMAL(10, 2), nullable=False)
+    tipo = Column(String(20))  # 'ingreso' o 'egreso'
+    fecha = Column(TIMESTAMP, server_default=func.now())
+    usuario_id = Column(Integer, ForeignKey("usuarios.id"))
+
+    usuario = relationship("Usuario")
